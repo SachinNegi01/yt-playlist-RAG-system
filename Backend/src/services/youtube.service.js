@@ -24,7 +24,7 @@ async function fetchPlaylistInfo(playlistId){
     };
 }
 
-async function fetchPlaylsitVideo(playlistId){
+async function fetchPlaylistVideos(playlistId){
     const response = await axios.get(`${BASE_URL}/playlistItems`, {
         params: {
             part: 'snippet',
@@ -34,11 +34,11 @@ async function fetchPlaylsitVideo(playlistId){
         }
     });
 
-    return (await response).data.items.map(item =>({
+    return response.data.items.map(item =>({
         videoId: item.snippet.resourceId.videoId,
         title: item.snippet.title
     }))
 
 }
 
-module.exports = {fetchPlaylsitVideo, fetchPlaylistInfo}
+module.exports = {fetchPlaylistVideos, fetchPlaylistInfo}
