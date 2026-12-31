@@ -6,7 +6,8 @@ const axios = require('axios')
 const extractPlaylistId = require('./utils/extractPlaylist')
 const {fetchPlaylsitVideo, fetchPlaylistInfo} = require('./services/youtube.service')
 
-const Playlist = require('./models/Playlist')
+const playlistRoutes = require('./routes/playlist.routes')
+const queryRoutes = require('./routes/query.routes')
 
 
 
@@ -15,6 +16,9 @@ const Playlist = require('./models/Playlist')
 const app = express()
 app.use(express.json())
 app.use(cors())
+
+app.use('/api', playlistRoutes)
+app.use('/api', queryRoutes)
 
 
 app.post('/fetchPlaylist', async (req, res) =>{
@@ -54,6 +58,8 @@ app.post('/fetchPlaylist', async (req, res) =>{
         res.status(500).json({error : error.message})
     }
 })
+
+
 
 
 
